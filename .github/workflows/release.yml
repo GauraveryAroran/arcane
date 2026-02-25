@@ -56,7 +56,7 @@ jobs:
         run: bash scripts/github/build-binaries.sh --agent
 
       - name: Binary attestation
-        uses: actions/attest-build-provenance@v3
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: "backend/.bin/*"
 
@@ -169,13 +169,13 @@ jobs:
           echo "manager=$(cat sbom-artifacts/manager/digest.txt)" >> "$GITHUB_OUTPUT"
           echo "agent=$(cat sbom-artifacts/agent/digest.txt)" >> "$GITHUB_OUTPUT"
       - name: Container image attestation (manager)
-        uses: actions/attest-build-provenance@v3
+        uses: actions/attest-build-provenance@v4
         with:
           subject-name: ghcr.io/${{ github.repository_owner }}/arcane
           subject-digest: ${{ steps.digests.outputs.manager }}
           push-to-registry: true
       - name: Container image attestation (agent)
-        uses: actions/attest-build-provenance@v3
+        uses: actions/attest-build-provenance@v4
         with:
           subject-name: ghcr.io/${{ github.repository_owner }}/arcane-headless
           subject-digest: ${{ steps.digests.outputs.agent }}
